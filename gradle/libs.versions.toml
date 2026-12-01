@@ -1,8 +1,8 @@
 [versions]
-agp = "9.3.1"
+agp = "9.4.0"
 # Kotlin version used for the Compose and serialization compiler plugins, and forced for
 # AGP's built-in Kotlin via a buildscript classpath in the root build file so they stay aligned.
-kotlin = "2.4.10"
+kotlin = "2.4.20"
 coreKtxVersion = "1.7.0"
 datastore = "1.2.1"
 coreTesting = "2.2.0"
@@ -13,7 +13,7 @@ espressoCore = "3.7.0"
 kotlinxSerializationJson = "1.11.0"
 lifecycleRuntimeKtx = "2.11.0"
 activityCompose = "1.13.0"
-composeBom = "2026.08.00"
+composeBom = "2026.09.00"
 materialIconsExtended = "1.7.8"
 mockk = "1.14.11"
 mockkAndroid = "1.14.11"
@@ -21,7 +21,7 @@ okhttp = "5.5.0"
 kotlinxCoroutines = "1.11.0"
 robolectric = "4.16.1"
 screenshot = "0.0.1-alpha15"
-ksp = "2.3.11"
+ksp = "2.3.12"
 appfunctions = "1.0.0-alpha09"
 
 [libraries]
