@@ -1,3 +1,5 @@
+import com.android.compose.screenshot.tasks.PreviewScreenshotValidationTask
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -73,10 +75,11 @@ ksp {
     arg("appfunctions:aggregateAppFunctions", "true")
 }
 
-screenshotTests {
-    // References are recorded on macOS but validated on Linux in CI; allow up to 1% of
-    // pixels to differ to absorb cross-platform text antialiasing and bitmap resampling.
-    imageDifferenceThreshold = 0.01f
+// References are recorded on macOS but validated on Linux in CI; allow up to 1% of
+// pixels to differ to absorb cross-platform text antialiasing and bitmap resampling.
+// The plugin no longer has a screenshotTests extension, so the threshold goes on the task.
+tasks.withType<PreviewScreenshotValidationTask>().configureEach {
+    testEngineInput.threshold.set(0.01f)
 }
 
 dependencies {
