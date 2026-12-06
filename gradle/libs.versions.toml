@@ -4,7 +4,7 @@ agp = "9.4.0"
 # AGP's built-in Kotlin via a buildscript classpath in the root build file so they stay aligned.
 kotlin = "2.4.20"
 coreKtxVersion = "1.7.0"
-datastore = "1.2.1"
+datastore = "1.3.0"
 coreTesting = "2.2.0"
 coreKtx = "1.19.0"
 junit = "4.13.2"
