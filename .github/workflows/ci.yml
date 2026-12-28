@@ -180,9 +180,11 @@ jobs:
       # The APKs are built before the emulator boots, so a dependency or plugin
       # download that drops (the Gradle plugin portal failing to serve a plugin, a
       # Maven Central 429) is retried with a growing backoff instead of failing the
-      # leg after the boot; the test step then only installs and runs.
+      # leg after the boot; the test step then only installs and runs. The Unified
+      # Test Platform that connectedDebugAndroidTest loads is downloaded here too
+      # (resolveTestPlatformDependencies).
       - name: Build the app and test APKs
-        run: bash .github/scripts/gradle-retry.sh :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+        run: bash .github/scripts/gradle-retry.sh :app:assembleDebug :app:assembleDebugAndroidTest :app:resolveTestPlatformDependencies --no-daemon
 
       - name: Enable KVM
         run: |
@@ -269,7 +271,7 @@ jobs:
       # Maven Central 429) is retried with a growing backoff instead of failing the
       # leg after the boot; the test step then only installs and runs.
       - name: Build the app and test APKs
-        run: bash .github/scripts/gradle-retry.sh :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+        run: bash .github/scripts/gradle-retry.sh :app:assembleDebug :app:assembleDebugAndroidTest :app:resolveTestPlatformDependencies --no-daemon
 
       - name: Enable KVM
         run: |
@@ -410,7 +412,7 @@ jobs:
       # Maven Central 429) is retried with a growing backoff instead of failing the
       # leg after the boot; the test step then only installs and runs.
       - name: Build the app and test APKs
-        run: bash .github/scripts/gradle-retry.sh :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+        run: bash .github/scripts/gradle-retry.sh :app:assembleDebug :app:assembleDebugAndroidTest :app:resolveTestPlatformDependencies --no-daemon
 
       # Shared setup: KVM, cmdline-tools, ps16k image + AVD, the preview
       # emulator package, and libpulse.
