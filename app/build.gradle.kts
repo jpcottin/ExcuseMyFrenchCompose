@@ -141,3 +141,34 @@ tasks.register("resolveTestPlatformDependencies") {
     inputs.files(testPlatform)
     doLast { logger.lifecycle("Test platform: ${testPlatform.files.size} files") }
 }
+
+// Robolectric downloads its Android runtime jars from Maven Central itself, when
+// the first test starts, outside Gradle: a 429 there fails the test run, and the
+// jars are neither in the Gradle cache nor retried. Gradle resolves them here
+// instead and the tests run Robolectric offline against that directory. The
+// versions are the ones Robolectric (libs.versions.toml) maps to the SDK levels
+// the tests ask for in @Config (30 and 34); after a Robolectric bump, a missing
+// jar fails with the name of the version to put here.
+// One configuration per jar: in a single one, Gradle would keep only the
+// highest of the two versions of the same module.
+val robolectricRuntime = listOf(
+    "11-robolectric-6757853-i7",
+    "14-robolectric-10818077-i7",
+).mapIndexed { i, version ->
+    configurations.create("robolectricRuntime$i") {
+        isTransitive = false
+        dependencies.add(project.dependencies.create("org.robolectric:android-all-instrumented:$version"))
+    }
+}
+val syncRobolectricRuntime = tasks.register<Sync>("syncRobolectricRuntime") {
+    from(robolectricRuntime)
+    into(layout.buildDirectory.dir("robolectric-runtime"))
+}
+tasks.withType<Test>().configureEach {
+    dependsOn(syncRobolectricRuntime)
+    systemProperty("robolectric.offline", "true")
+    systemProperty(
+        "robolectric.dependency.dir",
+        layout.buildDirectory.dir("robolectric-runtime").get().asFile.absolutePath,
+    )
+}
